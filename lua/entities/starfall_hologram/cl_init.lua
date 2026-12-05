@@ -102,10 +102,10 @@ function ENT:OnScaleChanged(name, old, scale)
 		self:EnableMatrix("RenderMultiply", scalematrix)
 	end
 	self:SetupBones()
-	self:UpdateRenderBounds()
+	self:UpdateRenderBounds(scale) --GetScale() doesn't work until this function exits
 end
 
-function ENT:UpdateRenderBounds()
+function ENT:UpdateRenderBounds(scale)
 	local userbounds = self.sf_userrenderbounds
 	if userbounds then
 		self:SetRenderBounds(userbounds[1], userbounds[2])
@@ -115,10 +115,10 @@ function ENT:UpdateRenderBounds()
 		if custom_mesh and custom_mesh.mins then
 			mins, maxs = custom_mesh.mins, custom_mesh.maxs
 		else
-			mins, maxs = self:GetModelBounds()
+			mins, maxs = self:GetModelRenderBounds()
 		end
 		if mins then
-			local scale = self:GetScale()
+			if scale == nil then scale = self:GetScale() end
 			self:SetRenderBounds(mins * scale, maxs * scale)
 		end
 	end
